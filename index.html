@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argonstone | Fresh start</title>
+<meta name="description" content="Argonstone builds mobile apps and bots. Starting fresh.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--mute:#a0a0a0;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--fg:#000;--mute:#555;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:760px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+button{font:inherit;font-size:.9rem;background:none;color:var(--fg);border:1px solid var(--fg);padding:6px 14px;cursor:pointer}
+.hero{padding:13vh 0 11vh}
+h1{font-size:clamp(3.4rem,17vw,8rem);line-height:.92;letter-spacing:-.055em;margin-bottom:28px}
+h1::after{content:"";display:inline-block;width:.16em;height:.72em;margin-left:.1em;background:var(--fg);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{font-size:1.3rem;max-width:30ch}
+.invert{background:var(--fg);color:var(--bg);padding:64px 0}
+h2{font-size:2rem;line-height:1.15;letter-spacing:-.03em;margin-bottom:24px}
+dl div{padding:20px 0;border-top:1px solid}
+dt{font-size:1.4rem;font-weight:700}
+.about{padding:64px 0}
+p{max-width:56ch}
+.about p+p{margin-top:14px;color:var(--mute)}
+.links{list-style:none;padding-bottom:48px}
+.links a{display:block;font-size:clamp(2rem,10vw,3.5rem);font-weight:700;letter-spacing:-.04em;line-height:1.45;text-decoration:none}
+.links a:hover{text-decoration:underline;text-decoration-thickness:3px}
+footer{color:var(--mute);font-size:.9rem;padding-bottom:32px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="wrap"><b>Argonstone</b><button id="t" type="button">Light mode</button></nav>
+<main>
+<header class="wrap hero">
+  <h1>Fresh<br>start</h1>
+  <p>I’m Argonstone. I build mobile apps and bots, mostly from my phone, and I’m rebuilding from zero.</p>
+</header>
+<section class="invert">
+  <div class="wrap">
+    <h2>What I’m building next</h2>
+    <dl>
+      <div><dt>Mobile apps</dt><dd>Light, open-source Android apps without the bloat.</dd></div>
+      <div><dt>Bots</dt><dd>Discord and Telegram bots that handle the boring parts.</dd></div>
+      <div><dt>Automation</dt><dd>AI workflows that keep running without babysitting.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="wrap about">
+  <h2>How I work</h2>
+  <p>My phone is often my whole workstation. If I can write, test and ship from it, I will.</p>
+  <p>I like open source, and I self-host whatever I reasonably can.</p>
+</section>
+<section class="wrap">
+  <h2>Find me</h2>
+  <ul class="links">
+    <li><a href="https://github.com/argonstone-dev">GitHub</a></li>
+    <li><a href="https://instagram.com/apricoots_">Instagram</a></li>
+    <li><a href="https://www.threads.net/@kyy_vengeance">Threads</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">© 2026 Argonstone</footer>
+<script>
+const r=document.documentElement,b=document.getElementById('t');
+function set(m){r.dataset.theme=m;b.textContent=m==='light'?'Dark mode':'Light mode';try{localStorage.theme=m}catch(e){}}
+let s;try{s=localStorage.theme}catch(e){}
+set(s||'dark');
+b.onclick=()=>set(r.dataset.theme==='light'?'dark':'light');
+</script>
+</body>
+</html>
