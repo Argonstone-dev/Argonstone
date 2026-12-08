@@ -1,4 +1,4 @@
-# Argonstone — Portfolio (GitHub Pages)
+# Argonstone — Portofolio (GitHub Pages)
 
 Portofolio mobile-first buat GitHub Pages. Pure HTML/CSS/JS, no build, no dependency.
 
